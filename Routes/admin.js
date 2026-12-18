@@ -1,0 +1,43 @@
+const { Router } = require("express");
+
+const adminRouter = Router();
+
+
+adminRouter.post('/signup', function(req, res) {
+    res.json({
+        message: "User Signup Endpoint"
+    })
+
+});
+
+adminRouter.post('/login', function(req, res) {
+    res.json({
+        message: "User Login Endpoint"
+    })
+
+});
+
+adminRouter.post('/courese', function(req, res) {
+    res.json({
+        message: "User Login Endpoint"
+    })
+
+});
+
+adminRouter.put('/courese', function(req, res) {
+    res.json({
+        message: "User Login Endpoint"
+    })
+
+});
+
+adminRouter.get('/courese', function(req, res) {
+    res.json({
+        message: "User Login Endpoint"
+    })
+
+});
+
+module.exports = {
+    adminRouter: adminRouter
+}
