@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require("express");
 const mongoose = require("mongoose");
 
@@ -12,7 +13,7 @@ app.use("/course", coureseRouter);
 app.use("/admin", adminRouter);
 
 async function main() {
-    await mongoose.connect("mongodb+srv://pranjalivyavahare:mongodb%401149@cluster0.9n0sw4k.mongodb.net/course-selling-app");
+    await mongoose.connect(process.env.MONGO_URL);
     console.log("live on port 3000");
     app.listen(3000);
 }
