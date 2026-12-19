@@ -5,7 +5,7 @@ const { Router } = require("express");
 const { z } = require("zod");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
-const JWT_USER_SECRET = "qweqwe890";
+const { JWT_USER_SECRET } = require("../config");
 const { userModel } = require("../db");
 
 const userRouter = Router();
@@ -30,7 +30,7 @@ userRouter.post('/signup',async function(req, res) {
     }
 
     const { email, password, firstName, lastName } =req.body;
-    
+
     let errorThrown = false;
     try {
         const hashedPassword = await bcrypt.hash(password, 5);

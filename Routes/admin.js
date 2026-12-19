@@ -2,11 +2,11 @@ const { Router } = require("express");
 const { z } = require("zod");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
-const JWT_ADMIN_SECRET = "asdasd123";
+const { JWT_ADMIN_SECRET } = require("../config");
 
 
 const adminRouter = Router();
-const { adminModel } = require("../db");
+const { adminModel, courseModel } = require("../db");
 
 
 adminRouter.post('/signup', async function(req, res) {
@@ -88,10 +88,22 @@ adminRouter.post('/login', async function(req, res) {
 
 });
 
-adminRouter.post('/courese', function(req, res) {
+adminRouter.post('/courese', async function(req, res) {
+    const adminId = req.adminId;
+
+    const { title, description, imageUrl, price } = req.body;
+
+    await courseModel.create({
+        title: title, 
+        description: description,
+        imageUrl: imageUrl, 
+        price: price, 
+        creatorId:adminId
+    });
     res.json({
-        message: "User Login Endpoint"
-    })
+        message: "Course Created!",
+        courseId: course._id
+    });
 
 });
 
