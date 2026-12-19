@@ -1,25 +1,90 @@
 const { Router } = require("express");
-const zod = require("zod");
+const { z } = require("zod");
 const bcrypt = require("bcrypt");
-const jwt = require("jsonwebtojen");
-const JWT_SECRET = "asdasd123";
+const jwt = require("jsonwebtoken");
+const JWT_ADMIN_SECRET = "asdasd123";
 
 
 const adminRouter = Router();
 const { adminModel } = require("../db");
 
 
-adminRouter.post('/signup', function(req, res) {
-    res.json({
-        message: "User Signup Endpoint"
-    })
+adminRouter.post('/signup', async function(req, res) {
+    const requiredBody = z.object({
+        email: z.string().min(3).max(100).email(),
+        password: z.string().min(6).max(30),
+        firstName: z.string().min(3).max(100),
+        lastName: z.string().min(3).max(100)
+    });
 
-});
+    const parsedDataWithSuccess = requiredBody.safeParse(req.body);
 
-adminRouter.post('/login', function(req, res) {
-    res.json({
-        message: "User Login Endpoint"
-    })
+    if(!parsedDataWithSuccess.success) {
+        res.status(400).json({
+            message: "Incorrrect Format",
+            error: parsedDataWithSuccess.error
+        });
+        return;
+    }
+
+    const { email, password, firstName, lastName } = req.body;
+    
+    let errorThrown = false;
+    try {
+        const hashedPassword = await bcrypt.hash(password, 5);
+        console.log(hashedPassword);
+
+       await adminModel.create({
+        email: email,
+        password: hashedPassword,
+        firstName: firstName,
+        lastName: lastName
+       });
+    } catch(e) {
+        console.log("Error while putting in db");
+        res.json({
+            message: "Admin Already Exists"
+        });
+
+        errorThrown = true;
+      }
+    if(!errorThrown) {
+        res.json({
+            message: "You are Signed Up!"
+        });
+    } 
+    
+    });
+
+
+adminRouter.post('/login', async function(req, res) {
+     const { email, password } = req.body;
+    
+        const response = await adminModel.findOne({
+            email: email
+        });
+    
+        if(!response) {
+            res.status(403).json({
+                message: "user not found in db"
+            });
+        }
+    
+        const passwordMatch = await bcrypt.compare(password, response.password);
+    
+        if(passwordMatch) {
+            const token = jwt.sign({
+                id: response._id.toString()
+            }, JWT_ADMIN_SECRET);
+            res.json({
+                token: token
+            });
+        }
+        else {
+            res.status(403).json({
+                message: "Error while Logging in!"
+            });
+        }
 
 });
 
