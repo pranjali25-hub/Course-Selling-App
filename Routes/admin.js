@@ -7,6 +7,7 @@ const { JWT_ADMIN_SECRET } = require("../config");
 
 const adminRouter = Router();
 const { adminModel, courseModel } = require("../db");
+const { adminMiddleware } = require("../middleware/admin");
 
 
 adminRouter.post('/signup', async function(req, res) {
@@ -88,7 +89,7 @@ adminRouter.post('/login', async function(req, res) {
 
 });
 
-adminRouter.post('/courese', async function(req, res) {
+adminRouter.post('/courese',adminMiddleware, async function(req, res) {
     const adminId = req.adminId;
 
     const { title, description, imageUrl, price } = req.body;
