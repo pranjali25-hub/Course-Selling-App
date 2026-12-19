@@ -108,17 +108,42 @@ adminRouter.post('/courese',adminMiddleware, async function(req, res) {
 
 });
 
-adminRouter.put('/courese', function(req, res) {
+adminRouter.put('/courese', adminMiddleware, async function(req, res) {
+     const adminId = req.adminId;
+
+    const { title, description, imageUrl, price, courseId } = req.body;
+
+    const course = await courseModel.updateOne({
+        _id: courseId,
+        creatorId: adminId
+    }, {
+
+        title: title, 
+        description: description,
+        imageUrl: imageUrl, 
+        price: price, 
+        creatorId:adminId
+    });
+
     res.json({
-        message: "User Login Endpoint"
-    })
+        message: "Course Updated!",
+        courseId: course._id
+    });
 
 });
 
-adminRouter.get('/courese', function(req, res) {
+adminRouter.get('/courese/bulk', adminMiddleware, async function(req, res) {
+    const adminId = req.adminId;
+
+       const courses = await courseModel.find({
+        creatorId: adminId
+    
+    });
+
     res.json({
-        message: "User Login Endpoint"
-    })
+        message: "Course!",
+        courses
+    });
 
 });
 
