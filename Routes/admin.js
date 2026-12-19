@@ -1,4 +1,9 @@
 const { Router } = require("express");
+const zod = require("zod");
+const bcrypt = require("bcrypt");
+const jwt = require("jsonwebtojen");
+const JWT_SECRET = "asdasd123";
+
 
 const adminRouter = Router();
 const { adminModel } = require("../db");

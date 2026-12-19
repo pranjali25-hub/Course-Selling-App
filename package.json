@@ -4,15 +4,19 @@
   "description": "-initialize a new Node.js project\r -Add express, jsonwebtoken, to it as dependencies\r -Create index.js\r -Add a route skeleton for user login, signup, purchase a course , see course\r -Add routes for admin login, admin signup, create a courese, delete a course, add course content\r -Add middleware for user and admin auth\r -Add a database (mongodb), use dotenv to store the database connection string\r -Define Schema for user, admin, course, purchase\r -Complete Routes for user login, signup, purchase a course, see course\r -Create frontend",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  
+    "start": "node index.js",
+    "dev": "nodemon index.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^9.13.6"
+    "mongoose": "^9.13.6",
+    "zod": "^3.25.76"
   }
 }
