@@ -6,7 +6,8 @@ const { z } = require("zod");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 const { JWT_USER_SECRET } = require("../config");
-const { userModel } = require("../db");
+const { userModel, purchaseModel } = require("../db");
+const { userMiddleware } = require("../middleware/user");
 
 const userRouter = Router();
 
@@ -95,7 +96,17 @@ userRouter.post('/login', async function(req, res) {
 
 
 
-userRouter.get('/purchase', function(req, res) {
+userRouter.get('/purchase', userMiddleware, async function(req, res) {
+
+    const userId = userId;
+
+    const purchases = await purchaseModel.find({
+        userId,
+    }); 
+
+    res.json({
+        purchases
+    });
 
 });
 

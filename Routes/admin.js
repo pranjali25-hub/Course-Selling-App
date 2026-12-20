@@ -132,7 +132,7 @@ adminRouter.put('/courese', adminMiddleware, async function(req, res) {
 
 });
 
-adminRouter.get('/courese/bulk', adminMiddleware, async function(req, res) {
+adminRouter.get('/courses/bulk', adminMiddleware, async function(req, res) {
     const adminId = req.adminId;
 
        const courses = await courseModel.find({

@@ -13,6 +13,7 @@ function userMiddleware(req, res, next) {
             message: "you are not signed in"
         }); 
     }
+    next();
 
 }
 
