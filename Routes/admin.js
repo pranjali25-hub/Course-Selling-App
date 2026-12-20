@@ -89,17 +89,17 @@ adminRouter.post('/login', async function(req, res) {
 
 });
 
-adminRouter.post('/courese',adminMiddleware, async function(req, res) {
+adminRouter.post('/course', adminMiddleware, async function(req, res) {
     const adminId = req.adminId;
 
     const { title, description, imageUrl, price } = req.body;
 
-    await courseModel.create({
+    const course = await courseModel.create({
         title: title, 
         description: description,
         imageUrl: imageUrl, 
         price: price, 
-        creatorId:adminId
+        createrId:adminId
     });
     res.json({
         message: "Course Created!",
@@ -115,7 +115,7 @@ adminRouter.put('/courese', adminMiddleware, async function(req, res) {
 
     const course = await courseModel.updateOne({
         _id: courseId,
-        creatorId: adminId
+        createrId: adminId
     }, {
 
         title: title, 
