@@ -6,13 +6,13 @@ const { z } = require("zod");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 const { JWT_USER_SECRET } = require("../config");
-const { userModel, purchaseModel } = require("../db");
+const { userModel, purchaseModel, courseModel } = require("../db");
 const { userMiddleware } = require("../middleware/user");
 
 const userRouter = Router();
 
 
-userRouter.post('/signup',async function(req, res) {
+userRouter.post('/signup', async function(req, res) {
     const requiredBody = z.object({
         email: z.string().min(3).max(100).email(),
         password: z.string().min(6).max(30),
@@ -27,6 +27,7 @@ userRouter.post('/signup',async function(req, res) {
             message: "Incorrrect Format",
             error: parsedDataWithSuccess.error
         });
+        
         return;
     }
 
@@ -98,14 +99,19 @@ userRouter.post('/login', async function(req, res) {
 
 userRouter.get('/purchase', userMiddleware, async function(req, res) {
 
-    const userId = userId;
-
+    const userId = req.userId;
+    
     const purchases = await purchaseModel.find({
         userId,
     }); 
+    
+    const courseData = await courseModel.find({
+        _id: { $in: purchases.map(x => x.courseId) }
+    });
 
     res.json({
-        purchases
+        purchases, 
+        courseData
     });
 
 });

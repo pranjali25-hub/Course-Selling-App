@@ -10,3 +10,10 @@
 -Add a database (mongodb), use dotenv to store the database connection string
 -Complete Routes for user login, signup, purchase a course, see course
 -Create frontend
+
+
+## Good to have
+-Use cookies instead of jwt for auth
+-Add a rate limitin middleware
+-Frontend in ejs (low priority)
+-Frontend in react
